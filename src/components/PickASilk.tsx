@@ -41,38 +41,41 @@ export default function PickASilk({
             <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#1A1210] text-white text-[11px] font-bold align-middle">
               +
             </span>{" "}
-            to drop a saree straight into your bag.
+            to drop a saree into your bag.
           </p>
         </div>
 
-        {/* Tilted Cards Deck */}
-        <div className="flex gap-5 overflow-x-auto no-scrollbar py-8 px-2">
+        {/* Tilted Cards Deck with 3D Perspective & Transparent-Blended Cutout */}
+        <div className="flex gap-5 overflow-x-auto no-scrollbar py-10 px-3">
           {SILK_CARDS.map((card) => {
             const wished = wishlistIds.includes(card.id);
             return (
               <div
                 key={card.id}
-                style={{ backgroundColor: card.bgColor }}
-                className={`group relative shrink-0 w-[230px] sm:w-[250px] h-[370px] rounded-3xl p-4 text-white shadow-xl transition-all duration-300 ${card.tiltClass} hover:rotate-0 hover:-translate-y-3 hover:scale-[1.03] hover:z-10 flex flex-col justify-between overflow-hidden`}
+                style={{
+                  backgroundColor: card.bgColor,
+                  transformStyle: "preserve-3d",
+                }}
+                className={`group relative shrink-0 w-[230px] sm:w-[250px] h-[380px] rounded-3xl p-4 text-white shadow-xl transition-all duration-300 ${card.tiltClass} hover:rotate-0 hover:-translate-y-4 hover:scale-[1.04] hover:z-10 flex flex-col justify-between overflow-hidden`}
               >
-                {/* Giant Condensed Display Title */}
-                <div className="relative z-10 pointer-events-none select-none">
-                  <h3 className="font-[family-name:var(--font-display)] text-4xl leading-[0.88] font-bold uppercase tracking-tight text-white/95 drop-shadow-sm">
+                {/* Giant Condensed Display Title Behind Model */}
+                <div className="relative z-0 pointer-events-none select-none">
+                  <h3 className="font-[family-name:var(--font-display)] text-[42px] leading-[0.86] font-bold uppercase tracking-tight text-white/95 drop-shadow-sm">
                     {card.titleLine1}
                     <br />
                     {card.titleLine2}
                   </h3>
-                  <span className="inline-block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-white/80 font-medium">
+                  <span className="inline-block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-white/85 font-medium">
                     {card.weave}
                   </span>
                 </div>
 
-                {/* Model Cutout Overlay */}
-                <div className="absolute inset-x-4 bottom-12 top-16 flex items-end justify-center pointer-events-none">
+                {/* White-Background Portrait Blended Cleanly Over Card Color */}
+                <div className="absolute inset-x-1 bottom-8 top-14 flex items-end justify-center pointer-events-none z-10">
                   <img
                     src={card.image}
                     alt={`${card.titleLine1} ${card.titleLine2}`}
-                    className="h-full w-full object-cover object-top rounded-2xl shadow-lg mix-blend-normal transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-contain object-bottom mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
 

@@ -18,10 +18,18 @@ export default function HeroSection() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (heroImgRef.current) {
+        // Continuous slow cinematic zoom/pan loop like a live showroom video
         gsap.fromTo(
           heroImgRef.current,
-          { scale: 1.1 },
-          { scale: 1.0, duration: 2.2, ease: "power2.out" }
+          { scale: 1.0, xPercent: -1 },
+          {
+            scale: 1.09,
+            xPercent: 1,
+            duration: 9,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+          }
         );
       }
       if (textRef.current) {
@@ -45,12 +53,12 @@ export default function HeroSection() {
   return (
     <section id="home" className="relative pt-20 px-3 sm:px-6 pb-4">
       <div className="relative mx-auto max-w-7xl h-[78vh] min-h-[520px] max-h-[760px] rounded-3xl overflow-hidden shadow-2xl bg-[#1A1210]">
-        {/* Hero Background Image */}
+        {/* Hero Background Image with continuous cinematic motion */}
         <img
           ref={heroImgRef}
           src="./images/hero-showroom.jpg"
           alt="Je. Mo. Gugale Heritage Silk Showroom"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
         />
 
         {/* Editorial Gradient Scrim */}
@@ -62,7 +70,7 @@ export default function HeroSection() {
           Heritage Clothiers · Est. 1899
         </div>
 
-        {/* Bottom-Right / Left Editorial Headline */}
+        {/* Bottom Editorial Headline */}
         <div
           ref={textRef}
           className="absolute bottom-16 left-6 right-6 sm:left-10 sm:right-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 text-white"

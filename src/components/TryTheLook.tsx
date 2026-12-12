@@ -1,15 +1,23 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight, ShoppingBag, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import { LOOKS, formatINR } from "@/data/catalog";
 
 interface TryTheLookProps {
-  onAddLookToBag: (items: { id: string; name: string; price: number; image: string; weave: string }[]) => void;
+  onAddLookToBag: (
+    items: {
+      id: string;
+      name: string;
+      price: number;
+      image: string;
+      weave: string;
+    }[]
+  ) => void;
 }
 
 export default function TryTheLook({ onAddLookToBag }: TryTheLookProps) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(1);
   const activeLook = LOOKS[selectedIndex];
   const totalLookPrice = activeLook.sareePrice + activeLook.blousePrice;
 
@@ -43,8 +51,8 @@ export default function TryTheLook({ onAddLookToBag }: TryTheLookProps) {
   return (
     <section id="try-the-look" className="py-16 sm:py-24 px-4 sm:px-8 bg-white">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        {/* Header with Top-Right Complete-the-Look Bar */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#8B1E24] font-semibold mb-2">
               — STYLED HEAD TO TOE
@@ -53,87 +61,98 @@ export default function TryTheLook({ onAddLookToBag }: TryTheLookProps) {
               Try the <span className="text-[#B45309] italic">Look.</span>
             </h2>
             <p className="text-sm text-[#6B5E58] mt-2">
-              Signature drapes, styled head to toe. Tap any look to inspect the
+              Signature drapes, styled head to toe. Tap a look to see the
               pieces.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="text-right mr-1">
+              <p className="text-[10px] uppercase tracking-wider text-[#6B5E58]">
+                Complete the look
+              </p>
+              <p className="text-sm font-bold text-[#1A1210]">
+                {formatINR(totalLookPrice)}
+              </p>
+            </div>
             <button
-              onClick={handlePrev}
-              className="w-10 h-10 rounded-full border border-[#E5DDD5] flex items-center justify-center hover:bg-[#2B0C0E] hover:text-white transition-colors cursor-pointer"
-              aria-label="Previous look"
+              onClick={handleAddFullLook}
+              className="rounded-full bg-[#6B1218] hover:bg-[#8B1E24] text-white px-5 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors shadow-md cursor-pointer"
             >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <span className="text-xs font-medium text-[#6B5E58] px-2">
-              {selectedIndex + 1} of {LOOKS.length} · {activeLook.title}
-            </span>
-            <button
-              onClick={handleNext}
-              className="w-10 h-10 rounded-full border border-[#E5DDD5] flex items-center justify-center hover:bg-[#2B0C0E] hover:text-white transition-colors cursor-pointer"
-              aria-label="Next look"
-            >
-              <ChevronRight className="w-4 h-4" />
+              Add full look to bag
+              <span className="w-6 h-6 rounded-full bg-white text-[#6B1218] flex items-center justify-center">
+                <ShoppingBag className="w-3.5 h-3.5" />
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Lookbook Grid + Inspector Panel */}
+        {/* Borderless Pure-White Studio Models + Right Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Models Row */}
-          <div className="lg:col-span-8 flex gap-4 overflow-x-auto no-scrollbar pb-2">
+          <div className="lg:col-span-8 flex items-end justify-start sm:justify-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar pb-2">
             {LOOKS.map((look, idx) => {
               const isSelected = idx === selectedIndex;
               return (
                 <button
                   key={look.id}
                   onClick={() => setSelectedIndex(idx)}
-                  className={`group relative shrink-0 w-[210px] sm:w-[230px] h-[360px] rounded-3xl overflow-hidden bg-white border transition-all duration-300 cursor-pointer text-left ${
+                  className={`group relative shrink-0 transition-all duration-500 cursor-pointer bg-white focus:outline-none ${
                     isSelected
-                      ? "border-[#8B1E24] ring-2 ring-[#8B1E24]/25 scale-[1.02] shadow-xl"
-                      : "border-[#EFEAE4] opacity-75 hover:opacity-100 hover:scale-[1.01]"
+                      ? "w-[210px] sm:w-[240px] h-[390px] scale-100 opacity-100 z-10"
+                      : "w-[155px] sm:w-[175px] h-[330px] opacity-60 hover:opacity-90"
                   }`}
                 >
                   <img
                     src={look.image}
                     alt={look.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-contain object-bottom mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-white/90 backdrop-blur-md px-3 py-2 border border-black/5">
-                    <p className="text-xs font-semibold text-[#1A1210] truncate">
-                      {look.title}
-                    </p>
-                    <p className="text-[11px] text-[#8B1E24] font-medium">
-                      {formatINR(look.sareePrice)}
-                    </p>
-                  </div>
                 </button>
               );
             })}
           </div>
 
           {/* Right Panel: In This Look */}
-          <div className="lg:col-span-4 rounded-3xl bg-[#FAF7F2] border border-[#EAE2D6] p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#8B1E24] font-semibold">
+          <div className="lg:col-span-4 border-l border-[#EFEAE4] pl-0 lg:pl-8 space-y-5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#6B5E58] font-semibold">
                 In This Look
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] text-[#B45309] font-medium bg-[#FEF3C7] px-2.5 py-0.5 rounded-full">
-                <Sparkles className="w-3 h-3" /> Complete Set
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handlePrev}
+                  className="w-8 h-8 rounded-full border border-[#E5DDD5] flex items-center justify-center hover:bg-[#2B0C0E] hover:text-white transition-colors cursor-pointer"
+                  aria-label="Previous look"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <span className="text-xs font-medium text-[#6B5E58]">
+                  {selectedIndex + 1} of {LOOKS.length}
+                </span>
+                <button
+                  onClick={handleNext}
+                  className="w-8 h-8 rounded-full border border-[#E5DDD5] flex items-center justify-center hover:bg-[#2B0C0E] hover:text-white transition-colors cursor-pointer"
+                  aria-label="Next look"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
 
-            <h3 className="font-serif text-2xl font-semibold text-[#1A1210]">
-              {activeLook.title}
-            </h3>
-            <p className="text-xs text-[#6B5E58] mb-5">{activeLook.subtitle}</p>
+            <div>
+              <h3 className="font-serif text-2xl font-semibold text-[#1A1210]">
+                {activeLook.title}
+              </h3>
+              <p className="text-xs text-[#6B5E58] mt-1">
+                {activeLook.subtitle}
+              </p>
+            </div>
 
-            <div className="space-y-3 mb-6">
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-white border border-[#EFEAE4]">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#EFEAE4]">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#6B5E58]">
-                    01 · Primary Saree
+                  <p className="text-[10px] uppercase tracking-wider text-[#8B1E24]">
+                    01 · Saree
                   </p>
                   <p className="text-sm font-medium text-[#1A1210]">
                     {activeLook.sareeName}
@@ -144,9 +163,9 @@ export default function TryTheLook({ onAddLookToBag }: TryTheLookProps) {
                 </span>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-white border border-[#EFEAE4]">
+              <div className="flex items-center justify-between py-2.5 border-b border-[#EFEAE4]">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#6B5E58]">
+                  <p className="text-[10px] uppercase tracking-wider text-[#8B1E24]">
                     02 · Paired Blouse
                   </p>
                   <p className="text-sm font-medium text-[#1A1210]">
@@ -158,21 +177,6 @@ export default function TryTheLook({ onAddLookToBag }: TryTheLookProps) {
                 </span>
               </div>
             </div>
-
-            <div className="flex items-center justify-between border-t border-[#E5DDD5] pt-4 mb-5">
-              <span className="text-xs text-[#6B5E58]">Full Look Total</span>
-              <span className="text-xl font-bold text-[#1A1210]">
-                {formatINR(totalLookPrice)}
-              </span>
-            </div>
-
-            <button
-              onClick={handleAddFullLook}
-              className="w-full rounded-full bg-[#6B1218] hover:bg-[#8B1E24] text-white py-3.5 px-5 text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-md cursor-pointer"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              Add full look to bag
-            </button>
           </div>
         </div>
       </div>
